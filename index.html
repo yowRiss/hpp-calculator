@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator HPP & Harga Jual</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Menghilangkan panah atas/bawah pada input number */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="calculator" class="w-6 h-6 text-blue-600"></i>
+                    <span class="font-bold text-xl text-slate-800">Kalkulator HPP</span>
+                </div>
+                <div class="text-sm text-slate-500 hidden sm:block">
+                    Akurat & Terpercaya
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-slate-900 sm:text-4xl">Hitung HPP & Harga Jual CBT</h1>
+            <p class="mt-3 text-lg text-slate-500 sm:mt-4">Masukkan rincian biaya server dan operasional ujian untuk mendapatkan harga jual per murid per hari.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Form Input Section -->
+            <div class="lg:col-span-7 space-y-6">
+                <!-- Card Biaya Produksi -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                    <div class="flex items-center gap-2 mb-4 border-b border-slate-100 pb-4">
+                        <i data-lucide="server" class="w-5 h-5 text-blue-500"></i>
+                        <h2 class="text-lg font-semibold text-slate-800">1. Rincian Biaya Modal & Operasional</h2>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <!-- Input Biaya Server -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="serverPerJam" class="block text-sm font-medium text-slate-700">Biaya Server (per Jam)</label>
+                                <p class="text-xs text-slate-500 mb-1">Tarif sewa server VPS/Cloud per jam.</p>
+                                <div class="relative mt-1">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <span class="text-slate-500 sm:text-sm">Rp</span>
+                                    </div>
+                                    <input type="number" id="serverPerJam" class="block w-full pl-10 pr-3 py-2 border border-slate-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-colors bg-slate-50 focus:bg-white" placeholder="0" oninput="calculate()">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="hariServer" class="block text-sm font-medium text-slate-700">Durasi Sewa Server</label>
+                                <p class="text-xs text-slate-500 mb-1">Berapa hari server diaktifkan.</p>
+                                <div class="relative mt-1">
+                                    <input type="number" id="hariServer" class="block w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-colors bg-slate-50 focus:bg-white" placeholder="0" oninput="calculate()">
+                                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                        <span class="text-slate-500 sm:text-sm">Hari</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Input Tenaga Kerja -->
+                        <div>
+                            <label for="tenagaKerja" class="block text-sm font-medium text-slate-700">Biaya Tenaga Kerja (Admin/Proktor/IT)</label>
+                            <div class="relative mt-1">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <span class="text-slate-500 sm:text-sm">Rp</span>
+                                </div>
+                                <input type="number" id="tenagaKerja" class="block w-full pl-10 pr-3 py-2 border border-slate-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-colors bg-slate-50 focus:bg-white" placeholder="0" oninput="calculate()">
+                            </div>
+                        </div>
+
+                        <!-- Input Overhead -->
+                        <div>
+                            <label for="overhead" class="block text-sm font-medium text-slate-700">Biaya Operasional (Internet, Listrik)</label>
+                            <p class="text-xs text-slate-500 mb-1">Biaya operasional tambahan selama ujian berlangsung.</p>
+                            <div class="relative mt-1">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <span class="text-slate-500 sm:text-sm">Rp</span>
+                                </div>
+                                <input type="number" id="overhead" class="block w-full pl-10 pr-3 py-2 border border-slate-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-colors bg-slate-50 focus:bg-white" placeholder="0" oninput="calculate()">
+                            </div>
+                        </div>
+
+                        <!-- Input Lainnya -->
+                        <div>
+                            <label for="lainnya" class="block text-sm font-medium text-slate-700">Biaya Lain-lain (Domain, Lisensi, dll)</label>
+                            <div class="relative mt-1">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <span class="text-slate-500 sm:text-sm">Rp</span>
+                                </div>
+                                <input type="number" id="lainnya" class="block w-full pl-10 pr-3 py-2 border border-slate-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-colors bg-slate-50 focus:bg-white" placeholder="0" oninput="calculate()">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Detail Produk & Margin -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                    <div class="flex items-center gap-2 mb-4 border-b border-slate-100 pb-4">
+                        <i data-lucide="users" class="w-5 h-5 text-blue-500"></i>
+                        <h2 class="text-lg font-semibold text-slate-800">2. Skala Ujian & Target Keuntungan</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <!-- Input Jumlah Murid -->
+                        <div>
+                            <label for="jumlahMurid" class="block text-sm font-medium text-slate-700">Jumlah Murid</label>
+                            <p class="text-xs text-slate-500 mb-1">Total peserta ujian.</p>
+                            <div class="relative mt-1">
+                                <input type="number" id="jumlahMurid" value="100" min="1" class="block w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-colors bg-slate-50 focus:bg-white" placeholder="100" oninput="calculate()">
+                            </div>
+                        </div>
+
+                        <!-- Input Durasi Hari -->
+                        <div>
+                            <label for="durasiHari" class="block text-sm font-medium text-slate-700">Durasi Ujian</label>
+                            <p class="text-xs text-slate-500 mb-1">Berapa hari ujiannya?</p>
+                            <div class="relative mt-1">
+                                <input type="number" id="durasiHari" value="1" min="1" class="block w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-colors bg-slate-50 focus:bg-white" placeholder="1" oninput="calculate()">
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                    <span class="text-slate-500 sm:text-sm">Hari</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Input Margin Keuntungan -->
+                        <div>
+                            <label for="margin" class="block text-sm font-medium text-slate-700">Target Keuntungan (%)</label>
+                            <p class="text-xs text-slate-500 mb-1">Persentase untung dari modal.</p>
+                            <div class="relative mt-1">
+                                <input type="number" id="margin" value="20" min="0" class="block w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-colors bg-slate-50 focus:bg-white" placeholder="20" oninput="calculate()">
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                    <span class="text-slate-500 sm:text-sm">%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button onclick="resetForm()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-sm font-medium transition-colors flex items-center gap-2">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset Data
+                    </button>
+                </div>
+            </div>
+
+            <!-- Result Section -->
+            <div class="lg:col-span-5">
+                <div class="bg-blue-600 rounded-2xl shadow-lg border border-blue-500 p-6 text-white sticky top-8">
+                    <h2 class="text-lg font-semibold mb-6 flex items-center gap-2">
+                        <i data-lucide="bar-chart-2" class="w-5 h-5 text-blue-200"></i>
+                        Ringkasan Perhitungan CBT
+                    </h2>
+
+                    <div class="space-y-6">
+                        <!-- Total Biaya Produksi -->
+                        <div class="bg-blue-700/50 rounded-xl p-4 border border-blue-500/50">
+                            <p class="text-blue-200 text-sm font-medium mb-1">Total Modal Keseluruhan</p>
+                            <p class="text-2xl font-bold tracking-tight" id="resTotalBiaya">Rp 0</p>
+                            <p class="text-xs text-blue-300 mt-1">Total biaya untuk event ujian ini.</p>
+                        </div>
+
+                        <!-- HPP Per Unit -->
+                        <div class="bg-white rounded-xl p-4 border border-slate-100 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 right-0 p-3">
+                                <i data-lucide="tag" class="w-6 h-6 text-slate-200"></i>
+                            </div>
+                            <p class="text-slate-500 text-sm font-medium mb-1">HPP (Modal) per Murid / Hari</p>
+                            <p class="text-2xl font-bold text-slate-800 tracking-tight" id="resHppPerUnit">Rp 0</p>
+                            <p class="text-xs text-slate-400 mt-1">Ini titik impas (BEP) modal per murid dalam 1 hari.</p>
+                        </div>
+
+                        <!-- Harga Jual -->
+                        <div class="bg-green-50 rounded-xl p-4 border border-green-200 shadow-sm relative overflow-hidden">
+                             <div class="absolute top-0 right-0 p-3">
+                                <i data-lucide="shopping-bag" class="w-6 h-6 text-green-200"></i>
+                            </div>
+                            <p class="text-green-700 text-sm font-medium mb-1">Harga Jual per Murid / Hari</p>
+                            <p class="text-3xl font-extrabold text-green-600 tracking-tight" id="resHargaJual">Rp 0</p>
+                            <p class="text-xs text-green-600/80 mt-1">Harga yang ditagihkan ke pihak sekolah (Per Murid/Hari).</p>
+                        </div>
+
+                        <!-- Tambahan: Total Tagihan Keseluruhan (Untuk Klien) -->
+                        <div class="bg-emerald-500 rounded-xl p-4 border border-emerald-400 shadow-sm relative overflow-hidden">
+                             <div class="absolute top-0 right-0 p-3">
+                                <i data-lucide="receipt" class="w-6 h-6 text-emerald-300"></i>
+                            </div>
+                            <p class="text-emerald-100 text-sm font-medium mb-1">Total Tagihan (Penawaran ke Klien)</p>
+                            <p class="text-3xl font-extrabold text-white tracking-tight" id="resTotalTagihan">Rp 0</p>
+                            <p class="text-xs text-emerald-200 mt-1">Total harga keseluruhan untuk di-invoice-kan ke sekolah.</p>
+                        </div>
+
+                        <hr class="border-blue-500 border-dashed">
+
+                        <!-- Detail Keuntungan -->
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-blue-100">Untung Bersih (per Murid/Hari):</span>
+                            <span class="font-bold text-white bg-blue-500 px-2 py-1 rounded" id="resProfitPerUnit">Rp 0</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm mt-2 pt-2 border-t border-blue-400 border-dashed">
+                            <span class="text-yellow-300 font-semibold">Total Keuntungan Bersih:</span>
+                            <span class="font-extrabold text-yellow-300 text-xl" id="resTotalProfit">Rp 0</span>
+                        </div>
+                        
+                        <!-- Tambahan: Detail Perhitungan -->
+                        <div class="mt-6 bg-blue-800/40 rounded-xl p-4 border border-blue-500/50">
+                            <h3 class="text-blue-100 text-sm font-semibold mb-3 flex items-center gap-2">
+                                <i data-lucide="info" class="w-4 h-4"></i>
+                                Penjabaran Rumus & Hitungan:
+                            </h3>
+                            <div class="space-y-2 text-xs text-blue-200" id="detailPerhitungan">
+                                <!-- Akan diisi oleh JavaScript -->
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <p class="text-center text-sm text-slate-500">
+                © 2026 Kalkulator HPP & Harga Jual UMKM. Dirancang untuk memudahkan perhitungan bisnis Anda.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Logika JavaScript -->
+    <script>
+        // Inisialisasi ikon Lucide
+        lucide.createIcons();
+
+        // Fungsi Format Rupiah
+        const formatRupiah = (number) => {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(number);
+        };
+
+        // Fungsi Utama Kalkulasi
+        function calculate() {
+            // Mengambil nilai modal, default ke 0 jika kosong
+            const serverPerJam = parseFloat(document.getElementById('serverPerJam').value) || 0;
+            const hariServer = parseFloat(document.getElementById('hariServer').value) || 0;
+            const tenagaKerja = parseFloat(document.getElementById('tenagaKerja').value) || 0;
+            const overhead = parseFloat(document.getElementById('overhead').value) || 0;
+            const lainnya = parseFloat(document.getElementById('lainnya').value) || 0;
+            
+            // Mengambil variabel skala ujian
+            let jumlahMurid = parseFloat(document.getElementById('jumlahMurid').value);
+            if (isNaN(jumlahMurid) || jumlahMurid < 1) jumlahMurid = 1;
+
+            let durasiHari = parseFloat(document.getElementById('durasiHari').value);
+            if (isNaN(durasiHari) || durasiHari < 1) durasiHari = 1;
+
+            const margin = parseFloat(document.getElementById('margin').value) || 0;
+
+            // 1. Hitung Total Biaya Produksi (Keseluruhan event)
+            const totalBiayaServer = serverPerJam * 24 * hariServer;
+            const totalBiaya = totalBiayaServer + tenagaKerja + overhead + lainnya;
+
+            // Hitung total unit pembagi (Jumlah Murid dikali Jumlah Hari)
+            // Contoh: 100 murid x 5 hari = 500 unit penagihan
+            const totalUnitTagihan = jumlahMurid * durasiHari;
+
+            // 2. Hitung HPP Per Unit (Modal dibagi rata ke tiap murid per hari)
+            const hppPerUnit = totalBiaya / totalUnitTagihan;
+
+            // 3. Hitung Harga Jual (HPP per murid + Persentase Keuntungan)
+            const profitPerUnit = hppPerUnit * (margin / 100);
+            const hargaJual = hppPerUnit + profitPerUnit;
+
+            // 4. Potensi Total Pendapatan (Harga jual dikali total unit tagihan)
+            const totalPendapatan = hargaJual * totalUnitTagihan;
+            
+            // Total Keuntungan Bersih (Total Pendapatan dikurangi Total Biaya/Modal)
+            const totalProfitKeseluruhan = totalPendapatan - totalBiaya;
+
+            // 5. Generate Teks Detail Perhitungan
+            const detailHtml = `
+                <p>&bull; <strong>Biaya Server:</strong> ${formatRupiah(serverPerJam)}/jam x 24 jam x ${hariServer} hari = <strong class="text-white">${formatRupiah(totalBiayaServer)}</strong></p>
+                <p>&bull; <strong>Total Modal Keseluruhan:</strong> Server + Admin + Operasional + Lainnya = <strong class="text-white">${formatRupiah(totalBiaya)}</strong></p>
+                <p>&bull; <strong>Total Penagihan:</strong> ${jumlahMurid} murid x ${durasiHari} hari = <strong class="text-white">${totalUnitTagihan} Murid-Hari</strong></p>
+                <div class="border-t border-blue-500/30 my-2 pt-2"></div>
+                <p>&bull; <strong>HPP (Modal Dasar):</strong> ${formatRupiah(totalBiaya)} / ${totalUnitTagihan} = <strong class="text-white">${formatRupiah(hppPerUnit)} /murid/hari</strong></p>
+                <p>&bull; <strong>Harga Jual:</strong> ${formatRupiah(hppPerUnit)} (HPP) + ${formatRupiah(profitPerUnit)} (Margin ${margin}%) = <strong class="text-white">${formatRupiah(hargaJual)} /murid/hari</strong></p>
+                <p>&bull; <strong>Total Tagihan ke Klien:</strong> ${formatRupiah(hargaJual)} x ${totalUnitTagihan} = <strong class="text-white">${formatRupiah(totalPendapatan)}</strong></p>
+                <p>&bull; <strong>Total Untung Bersih:</strong> ${formatRupiah(totalPendapatan)} - ${formatRupiah(totalBiaya)} = <strong class="text-yellow-300">${formatRupiah(totalProfitKeseluruhan)}</strong></p>
+            `;
+
+            // Menampilkan ke UI HTML dengan format Rupiah
+            document.getElementById('resTotalBiaya').innerText = formatRupiah(totalBiaya);
+            document.getElementById('resHppPerUnit').innerText = formatRupiah(hppPerUnit);
+            document.getElementById('resHargaJual').innerText = formatRupiah(hargaJual);
+            document.getElementById('resProfitPerUnit').innerText = formatRupiah(profitPerUnit);
+            document.getElementById('resTotalTagihan').innerText = formatRupiah(totalPendapatan);
+            document.getElementById('resTotalProfit').innerText = formatRupiah(totalProfitKeseluruhan);
+            document.getElementById('detailPerhitungan').innerHTML = detailHtml;
+        }
+
+        // Fungsi Reset Form
+        function resetForm() {
+            document.getElementById('serverPerJam').value = '';
+            document.getElementById('hariServer').value = '';
+            document.getElementById('tenagaKerja').value = '';
+            document.getElementById('overhead').value = '';
+            document.getElementById('lainnya').value = '';
+            document.getElementById('jumlahMurid').value = '100';
+            document.getElementById('durasiHari').value = '1';
+            document.getElementById('margin').value = '20';
+            calculate(); // Hitung ulang setelah reset
+        }
+
+        // Jalankan kalkulasi pertama kali agar tidak kosong saat baru direload
+        window.onload = calculate;
+    </script>
+</body>
+</html>
